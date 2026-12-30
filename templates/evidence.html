@@ -1,0 +1,8 @@
+{% if r.photo %}
+<p><a href="{{ url_for('photo_file',name=r.photo) }}" target="_blank" rel="noopener"><img src="{{ url_for('photo_file',name=r.photo) }}" alt="{{ tr('Complaint photo') }}" style="max-width:100%;max-height:180px"></a><br><small>{{ tr(r.photo_check) }}</small></p>
+{% if session.get('role')=='admin' %}<form method="post" action="{{ url_for('review',i=r.id) }}" class="update"><button name="decision" value="Photo verified">{{ tr("Verify photo") }}</button><button name="decision" value="Photo rejected">{{ tr("Reject photo") }}</button></form>{% endif %}
+{% endif %}
+{% if r.latitude is not none and r.longitude is not none %}
+<p><a href="https://www.openstreetmap.org/?mlat={{ r.latitude }}&mlon={{ r.longitude }}#map=16/{{ r.latitude }}/{{ r.longitude }}" target="_blank" rel="noopener">{{ tr("View complaint on map") }}</a></p>
+<iframe title="{{ tr('Complaint location map') }}" loading="lazy" style="width:100%;height:180px;border:0" src="https://www.openstreetmap.org/export/embed.html?bbox={{ [r.longitude-0.01,-180]|max }}%2C{{ [r.latitude-0.01,-90]|max }}%2C{{ [r.longitude+0.01,180]|min }}%2C{{ [r.latitude+0.01,90]|min }}&amp;layer=mapnik&amp;marker={{ r.latitude }}%2C{{ r.longitude }}"></iframe>
+{% endif %}

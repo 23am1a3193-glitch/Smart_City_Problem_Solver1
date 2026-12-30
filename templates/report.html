@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}
+<div class="wrap"><h2>{{ tr("Report an Issue") }}</h2>
+<form method="post" enctype="multipart/form-data">
+<label>{{ tr("Description") }}</label><textarea name="description" rows="4" required minlength="8"></textarea>
+<label>{{ tr("Location / landmark") }}</label><input name="location" required>
+<label>{{ tr("Complaint photo (optional, JPEG/PNG)") }}</label><input type="file" name="photo" accept="image/jpeg,image/png">
+<small>{{ tr("Image format is checked automatically; an admin reviews the photo.") }}</small>
+<button type="button" id="locate">{{ tr("Use current location") }}</button><small id="geo-status" role="status"></small>
+<label>{{ tr("Latitude (optional)") }}</label><input id="latitude" name="latitude" type="number" step="any" min="-90" max="90">
+<label>{{ tr("Longitude (optional)") }}</label><input id="longitude" name="longitude" type="number" step="any" min="-180" max="180">
+<button>{{ tr("Submit Report") }}</button></form></div>
+<script>
+document.getElementById('locate').onclick=function(){
+ const s=document.getElementById('geo-status');
+ if(!navigator.geolocation){s.textContent={{ tr("Geolocation unavailable. Enter coordinates manually.")|tojson }};return;}
+ s.textContent={{ tr("Getting location\u2026")|tojson }};
+ navigator.geolocation.getCurrentPosition(p=>{
+ document.getElementById('latitude').value=p.coords.latitude;
+ document.getElementById('longitude').value=p.coords.longitude;
+ s.textContent={{ tr("Coordinates added. Please confirm your landmark.")|tojson }};
+ },()=>{s.textContent={{ tr("Location unavailable or permission denied. Enter coordinates manually.")|tojson }};},{timeout:10000});
+};
+</script>{% endblock %}
